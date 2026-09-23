@@ -1,28 +1,248 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quiz Challenge</title>
     <link rel="stylesheet" href="Quiz.css">
 </head>
-<body>
-    <div class="quiz-container">
-        <h1>Quiz Challenge</h1>
-        <div id="quiz">
-            <div id="question-container">
-                <p id="question">Question will appear here</p>
-                <ul id="answer-options"></ul>
-            </div>
-            <button id="next-button">Next Question</button>
-        </div>
-        <div id="result-container" style="display: none;">
-            <h2>Your Score: <span id="score"></span></h2>
-            <button id="restart-button">Restart Quiz</button>
-        </div>
-    </div>
 
+<body>
+
+    <form id="quizForm">
+
+        <fieldset id="studentPage">
+            <div class="mainbody">
+
+                <header class="mainheader">
+                    <h1 id="mainheading">Student Quiz Form</h1>
+                    <p class="description">
+                        Please fill out the form below to participate in the quiz challenge.
+                        Make sure to provide accurate information for a smooth experience.
+                    </p>
+                </header>
+
+                <div class="maintext">
+
+                    <label for="name">Name:</label><br>
+                    <input type="text" id="name" name="name" required placeholder="Write Your Name:"><br>
+
+                    <label for="roll_no">Roll no.:</label><br>
+                    <input type="text" id="roll_no" name="roll_no" required placeholder="Write Your Roll No.:"><br>
+
+                    <label>Course:</label><br>
+
+                    <input type="radio" id="course_1" name="course" value="B.Tech" required>
+                    <label for="course_1">B.Tech</label>
+
+                    <input type="radio" id="course_2" name="course" value="MBA">
+                    <label for="course_2">MBA</label>
+
+                    <br><br>
+
+                    <label for="department">Department:</label><br>
+                    <input type="text" id="department" name="department" required placeholder="Write Your Department"><br>
+
+                    <label>Section:</label><br>
+
+                    <input type="radio" id="section_radio1" name="section" value="A" required>
+                    <label for="section_radio1">A</label>
+
+                    <input type="radio" id="section_radio2" name="section" value="B">
+                    <label for="section_radio2">B</label>
+
+                    <input type="radio" id="section_radio3" name="section" value="C">
+                    <label for="section_radio3">C</label>
+
+                    <br><br>
+
+                    <button type="button" onclick="startQuiz()">Next</button>
+
+                </div>
+
+            </div>
+        </fieldset>
+
+
+        <fieldset class="questionPage hidden" id="question1">
+            <div class="quizbody">
+
+                <h1>Question 1</h1>
+
+                <p>Which of the following is a programming language?</p>
+
+                <label>
+                    <input type="radio" name="q1" value="Python">
+                    Python
+                </label>
+
+                <label>
+                    <input type="radio" name="q1" value="HTML">
+                    HTML
+                </label>
+
+                <label>
+                    <input type="radio" name="q1" value="CSS">
+                    CSS
+                </label>
+
+                <label>
+                    <input type="radio" name="q1" value="HTTP">
+                    HTTP
+                </label>
+
+                <button type="button" onclick="nextQuestion(1)">Next</button>
+
+            </div>
+        </fieldset>
+
+
+        <fieldset class="questionPage hidden" id="question2">
+            <div class="quizbody">
+
+                <h1>Question 2</h1>
+
+                <p>What does CPU stand for?</p>
+
+                <label>
+                    <input type="radio" name="q2" value="Central Processing Unit">
+                    Central Processing Unit
+                </label>
+
+                <label>
+                    <input type="radio" name="q2" value="Computer Processing Unit">
+                    Computer Processing Unit
+                </label>
+
+                <label>
+                    <input type="radio" name="q2" value="Central Program Unit">
+                    Central Program Unit
+                </label>
+
+                <label>
+                    <input type="radio" name="q2" value="Computer Program Unit">
+                    Computer Program Unit
+                </label>
+
+                <button type="button" onclick="nextQuestion(2)">Next</button>
+
+            </div>
+        </fieldset>
+
+
+        <fieldset class="questionPage hidden" id="question3">
+            <div class="quizbody">
+
+                <h1>Question 3</h1>
+
+                <p>Which protocol is used for secure web communication?</p>
+
+                <label>
+                    <input type="radio" name="q3" value="HTTP">
+                    HTTP
+                </label>
+
+                <label>
+                    <input type="radio" name="q3" value="FTP">
+                    FTP
+                </label>
+
+                <label>
+                    <input type="radio" name="q3" value="HTTPS">
+                    HTTPS
+                </label>
+
+                <label>
+                    <input type="radio" name="q3" value="SMTP">
+                    SMTP
+                </label>
+
+                <button type="button" onclick="nextQuestion(3)">Next</button>
+
+            </div>
+        </fieldset>
+
+
+        <fieldset class="questionPage hidden" id="question4">
+            <div class="quizbody">
+
+                <h1>Question 4</h1>
+
+                <p>Which of these is an operating system?</p>
+
+                <label>
+                    <input type="radio" name="q4" value="Linux">
+                    Linux
+                </label>
+
+                <label>
+                    <input type="radio" name="q4" value="Python">
+                    Python
+                </label>
+
+                <label>
+                    <input type="radio" name="q4" value="JavaScript">
+                    JavaScript
+                </label>
+
+                <label>
+                    <input type="radio" name="q4" value="HTML">
+                    HTML
+                </label>
+
+                <button type="button" onclick="nextQuestion(4)">Next</button>
+
+            </div>
+        </fieldset>
+
+
+        <fieldset class="questionPage hidden" id="question5">
+            <div class="quizbody">
+
+                <h1>Question 5</h1>
+
+                <p>What does URL stand for?</p>
+
+                <label>
+                    <input type="radio" name="q5" value="Uniform Resource Locator">
+                    Uniform Resource Locator
+                </label>
+
+                <label>
+                    <input type="radio" name="q5" value="Universal Resource Link">
+                    Universal Resource Link
+                </label>
+
+                <label>
+                    <input type="radio" name="q5" value="Uniform Reference Link">
+                    Uniform Reference Link
+                </label>
+
+                <label>
+                    <input type="radio" name="q5" value="Universal Reference Locator">
+                    Universal Reference Locator
+                </label>
+
+                <button type="button" onclick="submitQuiz()">Submit</button>
+
+            </div>
+        </fieldset>
+        <fieldset id="resultPage" class="hidden">
+            <div class="resultbody">
+
+                <h1>Quiz Completed</h1>
+
+                <p id="resultName"></p>
+                <p id="resultRoll"></p>
+                <h2 id="resultScore"></h2>
+
+                <button type="button" onclick="location.reload()">Try Again</button>
+
+            </div>
+        </fieldset>
+
+    </form>
     <script src="Quiz.js"></script>
-    
 </body>
 </html>
