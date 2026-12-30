@@ -1,0 +1,15 @@
+{
+    "target": "127.0.0.1",
+    "timestamp": "2026-09-13T12:47:20.294367",
+    "open_ports": [
+        {
+            "port": 3000,
+            "status": "OPEN",
+            "protocol": "Unknown",
+            "response": "Unable to identify service",
+            "risk": "LOW",
+            "finding": "Open service detected",
+            "recommendation": "Identify the service and verify that the exposure is intentional."
+        }
+    ]
+}

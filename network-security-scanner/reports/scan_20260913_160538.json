@@ -1,0 +1,15 @@
+{
+    "target": "127.0.0.1",
+    "timestamp": "2026-09-13T16:05:38.659825",
+    "open_ports": [
+        {
+            "port": 5000,
+            "status": "OPEN",
+            "protocol": "HTTP",
+            "response": "HTTP/1.1 200 OK",
+            "risk": "INFORMATIONAL",
+            "finding": "Web service detected",
+            "recommendation": "Review whether this service needs to be exposed and ensure it is properly secured."
+        }
+    ]
+}
